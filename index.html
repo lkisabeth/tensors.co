@@ -1,58 +1,311 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tensors — Practical AI Systems</title>
-  <meta name="description" content="Tensors, a Tensor Studios LLC company, builds practical AI systems for repetitive business workflows.">
-  <meta name="theme-color" content="#07111f">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests">
-  <link rel="canonical" href="https://www.tensors.co/">
-  <link rel="stylesheet" href="assets/site.css">
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"Tensor Studios LLC","alternateName":"Tensors","url":"https://www.tensors.co","email":"luke@tensors.co","description":"Practical AI systems for repetitive business workflows."}
-  </script>
-</head>
-<body>
-  <header class="container nav">
-    <a class="brand" href="/">Tensors<span>.</span></a>
-    <nav class="navlinks" aria-label="Primary navigation">
-      <a href="#services">Services</a>
-      <a href="#method">Approach</a>
-      <a class="button" href="mailto:luke@tensors.co">Start a conversation</a>
-    </nav>
-  </header>
-  <main>
-    <section class="container hero">
-      <div>
-        <div class="eyebrow">A Tensor Studios LLC company</div>
-        <h1>Practical AI systems for work that should not be manual.</h1>
-        <p class="lede">Tensors designs focused software and automation for the repetitive workflows that slow down real teams.</p>
-        <div class="hero-actions"><a class="button primary" href="mailto:luke@tensors.co?subject=Workflow%20conversation">Start a conversation</a><a class="button" href="#services">How we help</a></div>
-        <p class="quiet">Based in Ohio · Working with teams everywhere</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; upgrade-insecure-requests"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#101111" />
+    <title>Tensors — Custom AI agents for business operations</title>
+    <meta
+      name="description"
+      content="We build AI agents that check documents, prepare quotes and coordinate handoffs using the tools your team already works in."
+    />
+    <link rel="canonical" href="https://www.tensors.co/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tensors — Custom AI agents for business operations" />
+    <meta
+      property="og:description"
+      content="We build AI agents that check documents, prepare quotes and coordinate handoffs using the tools your team already works in."
+    />
+    <meta property="og:image" content="https://www.tensors.co/assets/tensors.jpg" />
+    <meta property="og:image:alt" content="Tensors — custom AI agents for business operations" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/site.css?v=261216a" />
+    <script defer src="/assets/site.js?v=261216a"></script>
+  </head>
+  <body id="top" class="static flat">
+    <a class="skip" href="#services">Skip to examples</a>
+    <main>
+      <div class="journey">
+        <div class="hero">
+          <canvas aria-hidden="true"></canvas>
+          <header class="wrap">
+            <a class="brand" href="#top"
+              ><svg viewBox="0 0 44 36" aria-hidden="true">
+                <path d="M0 1H44L38 9H0ZM5 14H34L28 22H5ZM10 27H24L18 35H10Z" /></svg
+              >Tensors</a
+            >
+            <nav id="nav" aria-label="Main">
+              <a href="#services">Examples</a><a href="#method">Our process</a><a href="#faq">FAQ</a>
+            </nav>
+            <a class="pill" href="#contact">Let’s talk <span class="arrow">↗</span></a
+            ><button
+              aria-label="Toggle navigation"
+              class="menu"
+              aria-controls="nav"
+              aria-expanded="false"
+            >
+              ☰
+            </button>
+          </header>
+          <div class="stage wrap">
+            <div class="copy">
+              <div class="label dot">Custom AI agents</div>
+              <h1>Your work.<br /><em>Your rules.</em></h1>
+              <p>
+                We build AI agents that check invoices, prepare quotes and schedule work. You decide
+                what they can do on their own and what needs your approval.
+              </p>
+              <div class="actions">
+                <a class="pill primary" href="#services">See examples <span class="arrow">↓</span></a
+                ><a class="link" href="#contact">Start a project <span>↗</span></a>
+              </div>
+            </div>
+            <div class="art" aria-hidden="true"></div>
+          </div>
+          <div class="dawn" inert>
+            <h2>What would you<br /><em>hand off?</em></h2>
+            <a href="#services" class="pill">Explore examples ↓</a>
+          </div>
+          <div class="wrap row strip">
+            <span class="label">Tensor Studios LLC &nbsp; / &nbsp; Ohio, USA</span>
+            <div class="control">
+              <span class="label"></span
+              ><button class="circle" id="motion" aria-label="Pause motion">Ⅱ</button>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="hero-card" aria-label="Tensors principles"><p class="card-label">Built for useful outcomes</p><ul><li>Clear workflow before clever technology</li><li>Human review where it matters</li><li>Systems teams can actually maintain</li></ul></div>
-    </section>
-    <section id="services" class="container rule">
-      <div class="section-head"><h2>Where we help</h2><p class="muted">We work on narrow, high-friction operational problems—where a better workflow is worth more than another dashboard.</p></div>
-      <div class="grid-3">
-        <div class="card"><div class="label">Intake</div><h3>Request operations</h3><p>Turn messy inbound requests into complete, reviewable work—extracting details, surfacing missing information, and keeping ownership clear.</p></div>
-        <div class="card"><div class="label">Review</div><h3>Document workflows</h3><p>Help teams check recurring forms and documents against real requirements, then prepare a human-readable exception report.</p></div>
-        <div class="card"><div class="label">Handoff</div><h3>Operational handoffs</h3><p>Convert scattered notes, conversations, and structured data into a reliable handoff for the next person or team.</p></div>
+      <div class="paper">
+        <section id="services" class="wrap block">
+          <span class="label dot" id="examples">Example workflows</span>
+          <h2 class="intro">What lands on <em>your desk?</em></h2>
+          <div class="tabs" role="group" aria-label="Choose an example">
+            <button aria-controls="case-0">Manufacturing</button
+            ><button aria-controls="case-1">Field service</button
+            ><button aria-controls="case-2">Accounting</button
+            ><button aria-controls="case-3">Logistics</button>
+          </div>
+          <div class="demo" aria-live="polite">
+            <canvas class="signal" aria-hidden="true"></canvas>
+            <article class="case" id="case-0">
+              <div class="example">
+                <span class="label">01 / Manufacturing</span>
+                <h3>Quote preparation</h3>
+                <p>An estimator needs to know what changed before quoting a repeat order.</p>
+                <a class="pill similar" href="#contact">Discuss a similar project ↗</a>
+              </div>
+              <div class="output">
+                <div class="label">Sample request</div>
+                <blockquote>
+                  “Can you price 500 more of these plates? Same as March, but use the new drawing.”
+                </blockquote>
+                <ol>
+                  <li>The March order used revision B. The attachment is revision C.</li>
+                  <li>
+                    The new drawing specifies a different finish. The old price may no longer apply.
+                  </li>
+                  <li>
+                    The estimator gets a draft quote with the finish highlighted and a question ready to
+                    send.
+                  </li>
+                </ol>
+              </div>
+            </article>
+            <article class="case" id="case-1">
+              <div class="example">
+                <span class="label">02 / Field service</span>
+                <h3>Service dispatch</h3>
+                <p>
+                  A dispatcher needs the repair history and a realistic arrival time while a customer is
+                  waiting.
+                </p>
+                <a class="pill similar" href="#contact">Discuss a similar project ↗</a>
+              </div>
+              <div class="output">
+                <div class="label">Sample request</div>
+                <blockquote>
+                  “The cooler at our East Street store is warming up again. Can someone get here before
+                  lunch?”
+                </blockquote>
+                <ol>
+                  <li>The site record shows a repair on the same unit last Thursday.</li>
+                  <li>The technician who made that repair has an opening at 11:30.</li>
+                  <li>
+                    Dispatch gets a proposed visit with the repair notes attached. No time is promised
+                    until someone confirms.
+                  </li>
+                </ol>
+              </div>
+            </article>
+            <article class="case" id="case-2">
+              <div class="example">
+                <span class="label">03 / Accounting</span>
+                <h3>Invoice review</h3>
+                <p>
+                  An invoice looks right at a glance, but the delivery record tells a different story.
+                </p>
+                <a class="pill similar" href="#contact">Discuss a similar project ↗</a>
+              </div>
+              <div class="output">
+                <div class="label">Sample request</div>
+                <blockquote>
+                  “Can you check this $4,800 invoice against the receiving slips before I approve it?”
+                </blockquote>
+                <ol>
+                  <li>The vendor billed for 120 units at $40 each. The slips account for 112.</li>
+                  <li>The review flags the $320 difference and links to both slips.</li>
+                  <li>
+                    The reviewer gets a draft asking about the other eight units. The invoice stays
+                    unapproved.
+                  </li>
+                </ol>
+              </div>
+            </article>
+            <article class="case" id="case-3">
+              <div class="example">
+                <span class="label">04 / Logistics</span>
+                <h3>Delivery changes</h3>
+                <p>
+                  A coordinator needs to find another delivery window and tell the customer what
+                  changed.
+                </p>
+                <a class="pill similar" href="#contact">Discuss a similar project ↗</a>
+              </div>
+              <div class="output">
+                <div class="label">Sample request</div>
+                <blockquote>
+                  “The truck is still at the dock. We’re going to miss the 3 p.m. appointment.”
+                </blockquote>
+                <ol>
+                  <li>The carrier’s latest arrival estimate is 4:45. Receiving closes at 4.</li>
+                  <li>The next available appointment in the booking calendar is 8:30 tomorrow.</li>
+                  <li>
+                    The coordinator gets a draft rescheduling request. The original booking stays in
+                    place until the receiver agrees.
+                  </li>
+                </ol>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section id="method" class="wrap block">
+          <span class="label dot" id="process">Our process</span>
+          <h2 class="intro">Start with <em>one workflow.</em></h2>
+          <div class="process">
+            <article>
+              <canvas class="object" aria-hidden="true"></canvas
+              ><span class="label">01 / Discovery</span>
+              <h3>Walk us through a job.</h3>
+              <p>
+                Show us a recent request and the result your team delivered. We trace the steps in
+                between, including the places someone had to stop and look something up.
+              </p>
+            </article>
+            <article>
+              <canvas class="object" aria-hidden="true"></canvas
+              ><span class="label">02 / Prototype</span>
+              <h3>Try the exceptions.</h3>
+              <p>
+                We build a first version with sample records. Your team tries it with a missing
+                attachment, an outdated price or two orders with the same number.
+              </p>
+            </article>
+            <article>
+              <canvas class="object" aria-hidden="true"></canvas><span class="label">03 / Rollout</span>
+              <h3>Decide what goes live.</h3>
+              <p>
+                Together we set permissions and approval steps. We start with a small group and review
+                the work they accept, correct or send back.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section class="wrap faq" id="faq">
+          <div>
+            <span class="label dot">Before we start</span>
+            <h2>Questions</h2>
+            <canvas class="echo" aria-hidden="true"></canvas>
+          </div>
+          <div>
+            <details>
+              <summary>Can we keep our current software?</summary>
+              <p>
+                We start with the systems you use today. We check what each one lets us read or update.
+                If a direct connection isn’t available, we can work from exports or prepare drafts for
+                your team to enter.
+              </p>
+            </details>
+            <details>
+              <summary>What can an agent do without approval?</summary>
+              <p>
+                You choose. For example, an agent can pull an order and compare it with an invoice while
+                only a member of your team can release payment.
+              </p>
+            </details>
+            <details>
+              <summary>Do you need access to our customer data?</summary>
+              <p>
+                Not for the first conversation. A made-up example or a redacted document is enough.
+                Before connecting to a live system, we agree on what the agent needs to see and where
+                that information can go.
+              </p>
+            </details>
+            <details>
+              <summary>How much does a project cost?</summary>
+              <p>
+                The main factors are how many systems need to connect, how much work runs through them
+                and which exceptions need review. We use one example to define the scope and price a
+                first version.
+              </p>
+            </details>
+          </div>
+        </section>
       </div>
-    </section>
-    <section id="method" class="container rule">
-      <div class="section-head"><h2>Start with the work.</h2><p class="muted">We do not lead with a model or a buzzword. We find the point of friction, map the decision, and design the smallest system that makes the work better.</p></div>
-      <div class="intent-map">
-        <div class="intent-card"><strong>Map the decision</strong><span>What needs to be decided, what information is missing, and where does work currently stall?</span></div>
-        <div class="intent-card"><strong>Respect the workaround</strong><span>Spreadsheets, inboxes, templates, and copy/paste show us what the system actually needs to support.</span></div>
-        <div class="intent-card"><strong>Make review explicit</strong><span>People keep control of meaningful decisions; automation prepares, checks, and moves work forward.</span></div>
-        <div class="intent-card"><strong>Earn the next step</strong><span>We test a useful slice first, then expand only when the value is obvious.</span></div>
+      <canvas class="sea" aria-hidden="true"></canvas>
+      <section class="wrap block" id="contact">
+        <div>
+          <span class="label dot">Start a project</span>
+          <h2>Tell us about<br /><em>one task.</em></h2>
+          <p>
+            What starts it, who handles it and where does it slow down? A few sentences are enough.
+            Please leave out private customer details.
+          </p>
+          <a class="link" href="mailto:luke@tensors.co">luke@tensors.co ↗</a
+          ><button class="copy-address" aria-live="polite">Copy email</button>
+        </div>
+        <form>
+          <label
+            >Area of work<select id="sector">
+              <option>Other / not listed</option>
+              <option>Manufacturing</option>
+              <option>Field service</option>
+              <option>Accounting</option>
+              <option>Logistics</option>
+            </select></label
+          ><label
+            >What would you like to hand off?<textarea
+              required
+              maxlength="800"
+              placeholder="Every Friday, I compare the invoices in our inbox with two different spreadsheets…"
+            ></textarea></label
+          ><button class="pill primary">Draft an email ↗</button
+          ><small role="status">Opens your email app. You review and send the message.</small>
+        </form>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#top"><canvas class="seal" aria-hidden="true"></canvas>Tensors</a
+      ><span>© 2026 Tensor Studios LLC</span>
+      <div class="links">
+        <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="#top">Back to top ↑</a>
       </div>
-    </section>
-    <section class="container"><div class="cta"><div><h2>Have a workflow worth fixing?</h2><p>Tell us where the work gets repetitive, slow, or unclear.</p></div><a class="button primary" href="mailto:luke@tensors.co?subject=Workflow%20conversation">Email Tensors</a></div></section>
-  </main>
-  <footer class="container footer"><span>© 2026 Tensor Studios LLC. Tensors is a Tensor Studios LLC company.</span><span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="mailto:luke@tensors.co">luke@tensors.co</a></span></footer>
-</body>
+    </footer>
+    <button class="circle" id="remote" aria-label="Pause motion" hidden>Ⅱ</button>
+  </body>
 </html>
