@@ -83,15 +83,36 @@
   }
   // One tab stop for the grid; the larger fields offer a precise alternative to tapping.
   for (const input of [row, col, value]) {
+    // WebKit can collapse a focus selection when it finishes placing the caret.
+    // Restore it only on first entry; leave edits, spinners and later taps alone.
+    let entering = false;
+    function cancelSelection() {
+      entering = false;
+    }
+    input.addEventListener("pointerdown", (event) => {
+      entering = event.button === 0 && document.activeElement !== input;
+    });
+    input.addEventListener("pointercancel", cancelSelection);
     input.addEventListener("focus", () => input.select());
+    input.addEventListener("click", () => {
+      if (!entering) return;
+      requestAnimationFrame(() => {
+        if (entering && document.activeElement === input) input.select();
+        cancelSelection();
+      });
+    });
     input.addEventListener("input", () => {
+      cancelSelection();
       const n = input.valueAsNumber;
       if (!Number.isInteger(n) || !input.validity.valid) return;
       if (input === value) invert(current, false, n);
       else choose(input === row ? (n - 1) * size + x(current) : y(current) * size + n - 1);
       report();
     });
-    input.addEventListener("blur", () => choose(current));
+    input.addEventListener("blur", () => {
+      cancelSelection();
+      choose(current);
+    });
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         choose(current);
