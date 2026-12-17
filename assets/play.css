@@ -1,0 +1,373 @@
+.ts-play {
+  color: #f3f7ff;
+  background: radial-gradient(ellipse 48% 66% at 74% 46%, #184bff73, transparent), #050c26;
+  padding: clamp(52px, 8vw, 144px) max(6vw, var(--gutter));
+}
+.ts-play * {
+  box-sizing: border-box;
+}
+.ts-play [hidden] {
+  display: none !important;
+}
+.ts-play .tp-wrap {
+  width: 100%;
+  max-width: 2000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(45%, 770px);
+  gap: 6%;
+  align-items: center;
+}
+.ts-play h2 {
+  font: inherit;
+  font-size: clamp(48px, 6.9vw, 108px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.058em;
+  text-wrap: initial;
+  margin: 0;
+}
+.ts-play h2 span {
+  color: #80c6ff;
+}
+.ts-play p {
+  margin: clamp(24px, 3vw, 46px) 0 0;
+  font-size: clamp(17px, 1.6vw, 25px);
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  color: #d2dfff;
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+.ts-play p.tp-help {
+  font-size: clamp(15px, 1.2vw, 18px);
+  max-width: 36ch;
+  line-height: 1.42;
+  color: #a7cfff;
+}
+.ts-play .tp-work {
+  width: 100%;
+  min-width: 0;
+}
+.ts-play .tp-field {
+  position: relative;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  background: #071b57;
+  outline: 1px solid #4882ff;
+}
+.ts-play .tp-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.ts-play .tp-live .tp-art {
+  z-index: 1;
+}
+.ts-play .tp-live .tp-art path {
+  fill: none;
+  stroke-opacity: 0.48;
+}
+.ts-play .tp-live .tp-art > rect {
+  display: none;
+}
+.ts-play .tp-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(16, 1fr);
+  gap: 1px;
+
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  cursor: crosshair;
+  -webkit-tap-highlight-color: transparent;
+}
+.ts-play [role="row"] {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 1px;
+}
+.ts-play [role="gridcell"] {
+  position: relative;
+  display: grid;
+  place-content: center;
+  min-width: 0;
+  font:
+    500 clamp(11px, 3cqw, 14px) / 1 ui-monospace,
+    monospace;
+  color: #a1c8ff;
+  background: #06133b;
+}
+.ts-play [data-v="1"] {
+  background: #092668;
+}
+.ts-play [data-v="2"] {
+  background: #1037b8;
+  color: #eff6ff;
+}
+.ts-play [data-v="3"] {
+  background: #184bff;
+  color: #fff;
+}
+.ts-play [data-v="4"] {
+  background: #2961ff;
+  color: #fff;
+}
+.ts-play [data-v="5"] {
+  background: #548fff;
+  color: #050c26;
+}
+.ts-play [data-v="6"] {
+  background: #69aaff;
+  color: #050c26;
+}
+.ts-play [data-v="7"] {
+  background: #80c6ff;
+  color: #050c26;
+}
+.ts-play [data-v="8"] {
+  background: #b9deff;
+  color: #050c26;
+}
+.ts-play [data-v="9"] {
+  background: #f3f7ff;
+  color: #050c26;
+}
+.ts-play .tp-grid [tabindex="0"],
+.ts-play .tp-grid [role="gridcell"]:hover {
+  z-index: 2;
+  outline: 2px solid #fff;
+  outline-offset: 0;
+  box-shadow:
+    inset 0 0 0 2px #050c26,
+    0 0 0 3px #050c26;
+}
+.ts-play .tp-grid [role="gridcell"]:focus-visible {
+  z-index: 3;
+  outline: 3px solid #fff;
+  box-shadow:
+    inset 0 0 0 2px #050c26,
+    0 0 0 6px #050c26;
+}
+.ts-play .tp-tools {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: clamp(4px, 1vw, 14px);
+  flex-wrap: wrap;
+  margin-top: 20px;
+  font-size: 13px;
+  color: #a7cfff;
+  font-variant-numeric: tabular-nums;
+}
+.ts-play .tp-tools :is(button, input) {
+  display: block;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  background: none;
+  color: #f3f7ff;
+  border: 1px solid #7195dd;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 4px;
+  padding: 0 clamp(6px, 1vw, 16px);
+  margin: 4px 0 0;
+  cursor: pointer;
+}
+.ts-play .tp-tools :is(label, button) {
+  flex: 1 1 0;
+  min-width: 44px;
+}
+.ts-play .tp-tools input {
+  width: 100%;
+  padding: 0 4px 0 8px;
+  cursor: text;
+  color-scheme: dark;
+}
+.ts-play .tp-tools label:last-of-type input {
+  color: #80c6ff;
+  font-weight: 700;
+}
+.ts-play [role="gridcell"] span {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+.ts-play .tp-tools button:first-of-type {
+  background: #184bff;
+  border-color: #184bff;
+}
+.ts-play .tp-tools :is(button, input):hover {
+  color: #050c26;
+  background: #80c6ff;
+  border-color: #80c6ff;
+}
+.ts-play .tp-tools :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.ts-play .tp-sr {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+@media (pointer: coarse) {
+  .ts-play .tp-help span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+.ts-play .tp-help span {
+  font-style: normal;
+}
+@media (max-width: 840px) {
+  .ts-play {
+    background: radial-gradient(ellipse 80% 50% at 50% 63%, #184bff7a, transparent), #050c26;
+  }
+  .ts-play .tp-wrap {
+    grid-template-columns: 100%;
+    gap: 26px;
+    max-width: 540px;
+  }
+  .ts-play h2 {
+    font-size: clamp(38px, 12.65vw, 78px);
+  }
+  .ts-play p {
+    margin-top: 20px;
+  }
+  .ts-play p.tp-help {
+    margin-top: 12px;
+  }
+}
+@media (forced-colors: active) {
+  .ts-play .tp-grid,
+  .ts-play .tp-art {
+    forced-color-adjust: none;
+  }
+  .ts-play .tp-tools button:first-of-type {
+    border-color: ButtonText;
+  }
+}
+.ts-play .tp-grid {
+  background: linear-gradient(120deg, #2454bd 40%, #80c6ff 49%, #f3f7ff 50%, #2454bd 60%) 0 0/300% 100%;
+}
+
+.ts-play .tp-help :is(b, i) {
+  font: inherit;
+}
+.ts-play .tp-help i {
+  display: none;
+}
+@media (pointer: fine) {
+  .ts-play .tp-help i {
+    display: inline;
+  }
+  .ts-play .tp-help b {
+    display: none;
+  }
+}
+.ts-play .eyebrow {
+  margin-bottom: clamp(26px, 4vw, 68px);
+}
+.ts-play .tp-tools label {
+  font-size: 0.92rem;
+}
+.ts-play .tp-copy {
+  min-width: 0;
+}
+@media (max-width: 840px) {
+  .ts-play .tp-copy p {
+    max-width: 36em;
+  }
+}
+
+.ts-play .tp-tools label {
+  flex: 1.25 1 0;
+}
+.ts-play .tp-tools button {
+  padding-block: 6px;
+  min-width: max-content;
+}
+.ts-play .tp-tools label:nth-child(2) {
+  flex-grow: 1.45;
+}
+.ts-play .tp-tools input {
+  max-width: 100%;
+  line-height: 1.25;
+}
+@media (max-width: 395px) {
+  .ts-play .tp-tools {
+    column-gap: 7px;
+  }
+  .ts-play .tp-tools label {
+    font-size: 0.85rem;
+    min-width: 48px;
+  }
+  .ts-play .tp-tools button {
+    font-size: 15px;
+  }
+  .ts-play .tp-tools label:nth-child(2) {
+    min-width: 53px;
+  }
+}
+@media (max-width: 350px) {
+  .ts-play .tp-tools label {
+    flex-basis: 27%;
+  }
+  .ts-play .tp-tools button {
+    flex-basis: 44%;
+  }
+  .ts-play .tp-tools {
+    row-gap: 9px;
+  }
+}
+
+@media (forced-colors: active) {
+  .ts-play {
+    background: Canvas;
+    color: CanvasText;
+  }
+  .ts-play .tp-tools,
+  .ts-play h2 span,
+  .ts-play p,
+  .ts-play p.tp-help {
+    color: CanvasText;
+  }
+  .ts-play .tp-tools input,
+  .ts-play .tp-tools label:last-of-type input {
+    color: FieldText;
+    background: Field;
+    border-color: FieldText;
+    color-scheme: normal;
+  }
+  .ts-play .tp-tools button,
+  .ts-play .tp-tools button:first-of-type {
+    color: ButtonText;
+    background: ButtonFace;
+    border-color: ButtonText;
+  }
+  .ts-play .tp-tools :focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* Fit landscape artwork even if the tools still require scrolling. Avoid over-shrinking. */
+@media (orientation: landscape) and (max-height: 820px) {
+  .ts-play .tp-work {
+    max-width: max(320px, 94svh);
+    justify-self: center;
+  }
+}

@@ -2,310 +2,576 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; upgrade-insecure-requests"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="theme-color" content="#101111" />
-    <title>Tensors — Custom AI agents for business operations</title>
+    <meta name="theme-color" content="#050c26" />
+    <title>Tensor Studios — Independent AI software company</title>
     <meta
       name="description"
-      content="We build AI agents that check documents, prepare quotes and coordinate handoffs using the tools your team already works in."
+      content="Tensor Studios builds AI experiences, agents and the infrastructure behind them. Our aim is to put the ability to make software in more people’s hands."
     />
     <link rel="canonical" href="https://www.tensors.co/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Tensors — Custom AI agents for business operations" />
+    <meta property="og:site_name" content="Tensor Studios" />
+    <meta property="og:url" content="https://www.tensors.co/" />
+    <meta property="og:title" content="Tensor Studios — Independent AI software company" />
     <meta
       property="og:description"
-      content="We build AI agents that check documents, prepare quotes and coordinate handoffs using the tools your team already works in."
+      content="We build AI experiences, agents and the infrastructure behind them."
     />
-    <meta property="og:image" content="https://www.tensors.co/assets/tensors.jpg" />
-    <meta property="og:image:alt" content="Tensors — custom AI agents for business operations" />
+    <meta property="og:image" content="https://www.tensors.co/assets/tensors.jpg?v=aperture" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="The interlocking TS monogram above the Tensor Studios wordmark, both in ice white on a cobalt blue background."
+    />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/site.css?v=261216a" />
-    <script defer src="/assets/site.js?v=261216a"></script>
+    <link rel="preload" href="/assets/fonts/schibstedgrotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/mark.svg?v=aperture" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/assets/index.css" />
+    <script defer src="/assets/index.js"></script>
+    <link rel="stylesheet" href="/assets/play.css" />
+    <link rel="stylesheet" href="/assets/print.css" media="print" />
+    <script defer src="/assets/play.js"></script>
   </head>
-  <body id="top" class="static flat">
-    <a class="skip" href="#services">Skip to examples</a>
+  <body id="top" class="studio">
+    <a class="skip" href="#services">Skip to what we build</a>
+    <div class="sky">
+      <div class="aperture" aria-hidden="true">
+        <img src="/assets/aperture.webp" alt="" fetchpriority="high" /><canvas></canvas>
+      </div>
+      <header class="shell mast">
+        <a class="monogram" href="#top" aria-label="Tensor Studios home"
+          ><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path
+              d="M0 10V8C0 3 3 0 8 0H16L12 4H9V12Q12 12 12 8V6H16V8C16 13 13 16 8 16H0L4 12H7V4Q4 4 4 8V10Z"
+            /></svg
+        ></a>
+        <nav aria-label="Main">
+          <a class="textlink" href="#services">What we build</a
+          ><a class="textlink" href="#method">Why Tensor</a><a class="pill" href="#contact">Get in touch</a>
+        </nav>
+        <button class="motion ring" aria-label="Pause motion" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path class="pause" d="M9 6v12m6-12v12" />
+            <path class="play" d="M8 5l10 7-10 7Z" />
+          </svg>
+        </button>
+      </header>
+      <section class="opening shell" aria-label="Introduction">
+        <div class="intro">
+          <h1>
+            <span class="sr">Tensor Studios</span
+            ><svg aria-hidden="true" class="title" viewBox="0 -2 395 179" fill="currentColor">
+              <path transform="translate(0)" d="M0 15Q0 0 16 0H70L55 15H40V80H24V15Z" />
+              <path
+                transform="translate(49)"
+                d="M56 54H15Q16 69 30 69Q40 69 43 62H56Q52 81 29 81Q0 81 0 50Q0 19 29 19Q56 19 56 48ZM15 44H42Q41 31 29 31Q17 31 15 44Z"
+              />
+              <path
+                transform="translate(113)"
+                d="M0 80V20H14V28Q20 19 34 19Q55 19 55 44V80H40V46Q40 32 29 32Q15 32 15 50V80Z"
+              />
+              <path
+                transform="translate(174)"
+                d="M0 61H14Q15 69 27 69Q38 69 38 63C38 52 2 61 2 38Q2 19 26 19Q49 19 51 38H37Q36 31 26 31Q16 31 16 37C16 47 52 39 52 62Q52 81 27 81Q2 81 0 61Z"
+              />
+              <path
+                transform="translate(232)"
+                d="M0 50Q0 19 30 19Q60 19 60 50Q60 81 30 81Q0 81 0 50ZM15 50Q15 68 30 68Q45 68 45 50Q45 32 30 32Q15 32 15 50Z"
+              />
+              <path transform="translate(300)" d="M0 20H14V31Q20 19 34 19H39V34H34Q15 34 15 53V80H0Z" />
+              <g transform="translate(3 96)">
+                <path
+                  transform="translate(0)"
+                  d="M0 55H16Q17 67 34 67Q49 67 49 57C49 41 3 54 3 23Q3 -1 33 -1Q62 -1 63 24H48Q47 13 32 13Q19 13 19 22C19 38 65 25 65 56Q65 81 33 81Q2 81 0 55Z"
+                />
+                <path
+                  transform="translate(69)"
+                  d="M0 20H10V6H25V20H41V33H25V58Q25 67 33 67H42V80H30Q10 80 10 59V33H0Z"
+                />
+                <path
+                  transform="translate(118)"
+                  d="M0 20H15V54Q15 68 26 68Q40 68 40 50V20H55V80H41V72Q35 81 21 81Q0 81 0 56Z"
+                />
+                <path
+                  transform="translate(181)"
+                  d="M44 0H59V80H45V72Q39 81 26 81Q0 81 0 50Q0 19 26 19Q38 19 44 27ZM15 50Q15 68 30 68Q45 68 45 50Q45 32 30 32Q15 32 15 50Z"
+                />
+                <path transform="translate(250)" d="M0 80V20H15V80ZM0 13V9Q0 -2 11 -2H15V2Q15 13 4 13Z" />
+                <path
+                  transform="translate(273)"
+                  d="M0 50Q0 19 30 19Q60 19 60 50Q60 81 30 81Q0 81 0 50ZM15 50Q15 68 30 68Q45 68 45 50Q45 32 30 32Q15 32 15 50Z"
+                />
+                <path
+                  transform="translate(339)"
+                  d="M0 61H14Q15 69 27 69Q38 69 38 63C38 52 2 61 2 38Q2 19 26 19Q49 19 51 38H37Q36 31 26 31Q16 31 16 37C16 47 52 39 52 62Q52 81 27 81Q2 81 0 61Z"
+                />
+              </g>
+            </svg>
+          </h1>
+          <p>We build AI experiences, agents and infrastructure for a more personal kind of computing.</p>
+        </div>
+        <div class="folio">
+          <a href="#services" class="explore"
+            ><span class="ring"
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8" /></svg></span
+            >Explore the studio</a
+          >
+        </div>
+      </section>
+    </div>
     <main>
-      <div class="journey">
-        <div class="hero">
-          <canvas aria-hidden="true"></canvas>
-          <header class="wrap">
-            <a class="brand" href="#top"
-              ><svg viewBox="0 0 44 36" aria-hidden="true">
-                <path d="M0 1H44L38 9H0ZM5 14H34L28 22H5ZM10 27H24L18 35H10Z" /></svg
-              >Tensors</a
-            >
-            <nav id="nav" aria-label="Main">
-              <a href="#services">Examples</a><a href="#method">Our process</a><a href="#faq">FAQ</a>
-            </nav>
-            <a class="pill" href="#contact">Let’s talk <span class="arrow">↗</span></a
-            ><button
-              aria-label="Toggle navigation"
-              class="menu"
-              aria-controls="nav"
-              aria-expanded="false"
-            >
-              ☰
-            </button>
-          </header>
-          <div class="stage wrap">
-            <div class="copy">
-              <div class="label dot">Custom AI agents</div>
-              <h1>Your work.<br /><em>Your rules.</em></h1>
-              <p>
-                We build AI agents that check invoices, prepare quotes and schedule work. You decide
-                what they can do on their own and what needs your approval.
-              </p>
-              <div class="actions">
-                <a class="pill primary" href="#services">See examples <span class="arrow">↓</span></a
-                ><a class="link" href="#contact">Start a project <span>↗</span></a>
-              </div>
-            </div>
-            <div class="art" aria-hidden="true"></div>
-          </div>
-          <div class="dawn" inert>
-            <h2>What would you<br /><em>hand off?</em></h2>
-            <a href="#services" class="pill">Explore examples ↓</a>
-          </div>
-          <div class="wrap row strip">
-            <span class="label">Tensor Studios LLC &nbsp; / &nbsp; Ohio, USA</span>
-            <div class="control">
-              <span class="label"></span
-              ><button class="circle" id="motion" aria-label="Pause motion">Ⅱ</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="paper">
-        <section id="services" class="wrap block">
-          <span class="label dot" id="examples">Example workflows</span>
-          <h2 class="intro">What lands on <em>your desk?</em></h2>
-          <div class="tabs" role="group" aria-label="Choose an example">
-            <button aria-controls="case-0">Manufacturing</button
-            ><button aria-controls="case-1">Field service</button
-            ><button aria-controls="case-2">Accounting</button
-            ><button aria-controls="case-3">Logistics</button>
-          </div>
-          <div class="demo" aria-live="polite">
-            <canvas class="signal" aria-hidden="true"></canvas>
-            <article class="case" id="case-0">
-              <div class="example">
-                <span class="label">01 / Manufacturing</span>
-                <h3>Quote preparation</h3>
-                <p>An estimator needs to know what changed before quoting a repeat order.</p>
-                <a class="pill similar" href="#contact">Discuss a similar project ↗</a>
-              </div>
-              <div class="output">
-                <div class="label">Sample request</div>
-                <blockquote>
-                  “Can you price 500 more of these plates? Same as March, but use the new drawing.”
-                </blockquote>
-                <ol>
-                  <li>The March order used revision B. The attachment is revision C.</li>
-                  <li>
-                    The new drawing specifies a different finish. The old price may no longer apply.
-                  </li>
-                  <li>
-                    The estimator gets a draft quote with the finish highlighted and a question ready to
-                    send.
-                  </li>
-                </ol>
-              </div>
-            </article>
-            <article class="case" id="case-1">
-              <div class="example">
-                <span class="label">02 / Field service</span>
-                <h3>Service dispatch</h3>
-                <p>
-                  A dispatcher needs the repair history and a realistic arrival time while a customer is
-                  waiting.
-                </p>
-                <a class="pill similar" href="#contact">Discuss a similar project ↗</a>
-              </div>
-              <div class="output">
-                <div class="label">Sample request</div>
-                <blockquote>
-                  “The cooler at our East Street store is warming up again. Can someone get here before
-                  lunch?”
-                </blockquote>
-                <ol>
-                  <li>The site record shows a repair on the same unit last Thursday.</li>
-                  <li>The technician who made that repair has an opening at 11:30.</li>
-                  <li>
-                    Dispatch gets a proposed visit with the repair notes attached. No time is promised
-                    until someone confirms.
-                  </li>
-                </ol>
-              </div>
-            </article>
-            <article class="case" id="case-2">
-              <div class="example">
-                <span class="label">03 / Accounting</span>
-                <h3>Invoice review</h3>
-                <p>
-                  An invoice looks right at a glance, but the delivery record tells a different story.
-                </p>
-                <a class="pill similar" href="#contact">Discuss a similar project ↗</a>
-              </div>
-              <div class="output">
-                <div class="label">Sample request</div>
-                <blockquote>
-                  “Can you check this $4,800 invoice against the receiving slips before I approve it?”
-                </blockquote>
-                <ol>
-                  <li>The vendor billed for 120 units at $40 each. The slips account for 112.</li>
-                  <li>The review flags the $320 difference and links to both slips.</li>
-                  <li>
-                    The reviewer gets a draft asking about the other eight units. The invoice stays
-                    unapproved.
-                  </li>
-                </ol>
-              </div>
-            </article>
-            <article class="case" id="case-3">
-              <div class="example">
-                <span class="label">04 / Logistics</span>
-                <h3>Delivery changes</h3>
-                <p>
-                  A coordinator needs to find another delivery window and tell the customer what
-                  changed.
-                </p>
-                <a class="pill similar" href="#contact">Discuss a similar project ↗</a>
-              </div>
-              <div class="output">
-                <div class="label">Sample request</div>
-                <blockquote>
-                  “The truck is still at the dock. We’re going to miss the 3 p.m. appointment.”
-                </blockquote>
-                <ol>
-                  <li>The carrier’s latest arrival estimate is 4:45. Receiving closes at 4.</li>
-                  <li>The next available appointment in the booking calendar is 8:30 tomorrow.</li>
-                  <li>
-                    The coordinator gets a draft rescheduling request. The original booking stays in
-                    place until the receiver agrees.
-                  </li>
-                </ol>
-              </div>
-            </article>
-          </div>
-        </section>
-        <section id="method" class="wrap block">
-          <span class="label dot" id="process">Our process</span>
-          <h2 class="intro">Start with <em>one workflow.</em></h2>
-          <div class="process">
-            <article>
-              <canvas class="object" aria-hidden="true"></canvas
-              ><span class="label">01 / Discovery</span>
-              <h3>Walk us through a job.</h3>
-              <p>
-                Show us a recent request and the result your team delivered. We trace the steps in
-                between, including the places someone had to stop and look something up.
-              </p>
-            </article>
-            <article>
-              <canvas class="object" aria-hidden="true"></canvas
-              ><span class="label">02 / Prototype</span>
-              <h3>Try the exceptions.</h3>
-              <p>
-                We build a first version with sample records. Your team tries it with a missing
-                attachment, an outdated price or two orders with the same number.
-              </p>
-            </article>
-            <article>
-              <canvas class="object" aria-hidden="true"></canvas><span class="label">03 / Rollout</span>
-              <h3>Decide what goes live.</h3>
-              <p>
-                Together we set permissions and approval steps. We start with a small group and review
-                the work they accept, correct or send back.
-              </p>
-            </article>
-          </div>
-        </section>
-        <section class="wrap faq" id="faq">
-          <div>
-            <span class="label dot">Before we start</span>
-            <h2>Questions</h2>
-            <canvas class="echo" aria-hidden="true"></canvas>
-          </div>
-          <div>
-            <details>
-              <summary>Can we keep our current software?</summary>
-              <p>
-                We start with the systems you use today. We check what each one lets us read or update.
-                If a direct connection isn’t available, we can work from exports or prepare drafts for
-                your team to enter.
-              </p>
-            </details>
-            <details>
-              <summary>What can an agent do without approval?</summary>
-              <p>
-                You choose. For example, an agent can pull an order and compare it with an invoice while
-                only a member of your team can release payment.
-              </p>
-            </details>
-            <details>
-              <summary>Do you need access to our customer data?</summary>
-              <p>
-                Not for the first conversation. A made-up example or a redacted document is enough.
-                Before connecting to a live system, we agree on what the agent needs to see and where
-                that information can go.
-              </p>
-            </details>
-            <details>
-              <summary>How much does a project cost?</summary>
-              <p>
-                The main factors are how many systems need to connect, how much work runs through them
-                and which exceptions need review. We use one example to define the scope and price a
-                first version.
-              </p>
-            </details>
-          </div>
-        </section>
-      </div>
-      <canvas class="sea" aria-hidden="true"></canvas>
-      <section class="wrap block" id="contact">
-        <div>
-          <span class="label dot">Start a project</span>
-          <h2>Tell us about<br /><em>one task.</em></h2>
-          <p>
-            What starts it, who handles it and where does it slow down? A few sentences are enough.
-            Please leave out private customer details.
+      <section class="why" id="services" aria-labelledby="mission">
+        <div class="shell">
+          <p class="eyebrow"><span>01</span>What we build</p>
+          <h2 id="mission">Who gets to build?</h2>
+          <p class="statement">
+            You can open a blank page and start writing a book. We want you to have that same freedom to make
+            your own software.
           </p>
-          <a class="link" href="mailto:luke@tensors.co">luke@tensors.co ↗</a
-          ><button class="copy-address" aria-live="polite">Copy email</button>
+          <div class="systems" id="examples">
+            <div class="list" id="process">
+              <article>
+                <svg class="index-figure" aria-hidden="true" viewBox="0 0 24 24" width="260" height="260">
+                  <g class="echo0">
+                    <path
+                      transform="translate(1.25 1.25)"
+                      fill="#80c6ff"
+                      d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                    />
+                  </g>
+                  <g class="echo1">
+                    <path
+                      transform="translate(2.85 2.05)"
+                      fill="#508fff"
+                      d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                    />
+                  </g>
+                  <g class="echo2">
+                    <path
+                      transform="translate(4.45 2.85)"
+                      fill="#184bff"
+                      d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                    />
+                  </g>
+                  <g class="echo3">
+                    <path
+                      transform="translate(6.05 3.65)"
+                      fill="#081945"
+                      d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                    />
+                  </g>
+                  <g transform="rotate(180 12 12)">
+                    <g class="echo0">
+                      <path
+                        transform="translate(1.25 1.25)"
+                        fill="#80c6ff"
+                        d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                      />
+                    </g>
+                    <g class="echo1">
+                      <path
+                        transform="translate(2.85 2.05)"
+                        fill="#508fff"
+                        d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                      />
+                    </g>
+                    <g class="echo2">
+                      <path
+                        transform="translate(4.45 2.85)"
+                        fill="#184bff"
+                        d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                      />
+                    </g>
+                    <g class="echo3">
+                      <path
+                        transform="translate(6.05 3.65)"
+                        fill="#081945"
+                        d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                      />
+                    </g>
+                  </g>
+                </svg>
+                <div>
+                  <h3>Experiences</h3>
+                  <p>
+                    Sometimes the easiest way to explain a change is to make it once. We design interfaces
+                    that let you show AI what you mean.
+                  </p>
+                </div>
+              </article>
+              <article>
+                <svg class="index-figure" aria-hidden="true" viewBox="0 0 24 24" width="260" height="260">
+                  <g class="relay0">
+                    <g transform="translate(0.85 1.65) scale(.64 1.28)">
+                      <path
+                        transform="translate(0 0)"
+                        fill="#80c6ff"
+                        d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                      />
+                      <path
+                        transform="translate(0.58 0.55)"
+                        fill="#508fff"
+                        d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                      />
+                      <path
+                        transform="translate(1.16 1.1)"
+                        fill="#184bff"
+                        d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                      />
+                      <path
+                        transform="translate(1.74 1.65)"
+                        fill="#081945"
+                        d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                      />
+                    </g>
+                  </g>
+                  <g class="relay1">
+                    <g transform="translate(6.48 4.25) scale(.64 1.28)">
+                      <path
+                        transform="translate(0 0)"
+                        fill="#80c6ff"
+                        d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                      />
+                      <path
+                        transform="translate(0.58 0.55)"
+                        fill="#508fff"
+                        d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                      />
+                      <path
+                        transform="translate(1.16 1.1)"
+                        fill="#184bff"
+                        d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                      />
+                      <path
+                        transform="translate(1.74 1.65)"
+                        fill="#081945"
+                        d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                      />
+                    </g>
+                  </g>
+                  <g class="relay2">
+                    <g transform="translate(12.11 6.85) scale(.64 1.28)">
+                      <path
+                        transform="translate(0 0)"
+                        fill="#80c6ff"
+                        d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                      />
+                      <path
+                        transform="translate(0.58 0.55)"
+                        fill="#508fff"
+                        d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                      />
+                      <path
+                        transform="translate(1.16 1.1)"
+                        fill="#184bff"
+                        d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                      />
+                      <path
+                        transform="translate(1.74 1.65)"
+                        fill="#081945"
+                        d="M0 10V8C0 3 3 0 8 0H16L12 4H7Q4 4 4 8V10Z"
+                      />
+                    </g>
+                  </g>
+                </svg>
+                <div>
+                  <h3>Agents</h3>
+                  <p>
+                    We asked agents to test this site at dozens of screen sizes. They showed us exactly where
+                    a headline got cut off and how to fix it.
+                  </p>
+                </div>
+              </article>
+              <article>
+                <svg class="index-figure" aria-hidden="true" viewBox="0 0 24 24" width="260" height="260">
+                  <g class="hold0">
+                    <g transform="translate(1.5 1.5) scale(.75 .9)">
+                      <path
+                        transform="translate(0 0)"
+                        fill="#081945"
+                        d="M0 10V8C0 3 3 0 8 0H15V4H7Q4 4 4 8V10Z"
+                      />
+                    </g>
+                  </g>
+                  <g class="hold1">
+                    <g transform="translate(1.5 7.5) scale(.75 .9)">
+                      <path
+                        transform="translate(0 0)"
+                        fill="#184bff"
+                        d="M0 10V8C0 3 3 0 8 0H15V4H7Q4 4 4 8V10Z"
+                      />
+                    </g>
+                  </g>
+                  <g class="hold2">
+                    <g transform="translate(1.5 13.5) scale(.75 .9)">
+                      <path
+                        transform="translate(0 0)"
+                        fill="#508fff"
+                        d="M0 10V8C0 3 3 0 8 0H15V4H7Q4 4 4 8V10Z"
+                      />
+                    </g>
+                  </g>
+                  <g transform="rotate(180 12 12)">
+                    <g class="hold0">
+                      <g transform="translate(1.5 1.5) scale(.75 .9)">
+                        <path
+                          transform="translate(0 0)"
+                          fill="#081945"
+                          d="M0 10V8C0 3 3 0 8 0H15V4H7Q4 4 4 8V10Z"
+                        />
+                      </g>
+                    </g>
+                    <g class="hold1">
+                      <g transform="translate(1.5 7.5) scale(.75 .9)">
+                        <path
+                          transform="translate(0 0)"
+                          fill="#184bff"
+                          d="M0 10V8C0 3 3 0 8 0H15V4H7Q4 4 4 8V10Z"
+                        />
+                      </g>
+                    </g>
+                    <g class="hold2">
+                      <g transform="translate(1.5 13.5) scale(.75 .9)">
+                        <path
+                          transform="translate(0 0)"
+                          fill="#508fff"
+                          d="M0 10V8C0 3 3 0 8 0H15V4H7Q4 4 4 8V10Z"
+                        />
+                      </g>
+                    </g>
+                  </g>
+                  <path fill="#081945" d="M10.5 1.5H13.5V22.5H10.5Z" />
+                </svg>
+                <div>
+                  <h3>Infrastructure</h3>
+                  <p>
+                    You should be able to see what an agent changed, keep the parts you like and undo the
+                    rest. That takes a reliable record of every edit.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
-        <form>
-          <label
-            >Area of work<select id="sector">
-              <option>Other / not listed</option>
-              <option>Manufacturing</option>
-              <option>Field service</option>
-              <option>Accounting</option>
-              <option>Logistics</option>
-            </select></label
-          ><label
-            >What would you like to hand off?<textarea
-              required
-              maxlength="800"
-              placeholder="Every Friday, I compare the invoices in our inbox with two different spreadsheets…"
-            ></textarea></label
-          ><button class="pill primary">Draft an email ↗</button
-          ><small role="status">Opens your email app. You review and send the message.</small>
-        </form>
+      </section>
+      <section id="method" class="ts-play" aria-labelledby="ts-title">
+        <div class="tp-wrap">
+          <div class="tp-copy">
+            <div class="eyebrow"><span>02</span>Why Tensor</div>
+            <h2 id="ts-title">A tensor<br />you can <span>touch.</span></h2>
+            <p id="faq">
+              AI systems use arrays of numbers called tensors to represent images and sound. Here, a 16 × 16
+              tensor draws our logo. Each number sets the brightness of one square.
+            </p>
+            <p hidden class="tp-help" id="tp-help">
+              <b>Tap a square</b><i>Click a square or drag across several</i> to flip the brightness. Or set a
+              value from 0 to 9 below. <span>Use arrow keys to move and Space to flip.</span>
+            </p>
+          </div>
+          <div class="tp-work">
+            <div class="tp-field">
+              <svg
+                viewBox="0 0 16 16"
+                class="tp-art"
+                role="img"
+                aria-label="The Tensor Studios monogram on a sixteen by sixteen grid"
+              >
+                <defs>
+                  <linearGradient id="tp-blue" x2=".65" y2="1">
+                    <stop stop-color="#184BFF" />
+                    <stop offset=".46" stop-color="#80C6FF" />
+                    <stop offset=".6" stop-color="#F3F7FF" />
+                    <stop offset="1" stop-color="#184BFF" />
+                  </linearGradient>
+                  <pattern id="tp-ruled" width="1" height="1" patternUnits="userSpaceOnUse">
+                    <rect width="1" height="1" fill="none" stroke="#050C26" stroke-width=".06" />
+                  </pattern>
+                </defs>
+                <path
+                  d="M0 10V8C0 3 3 0 8 0H16L12 4H9V12Q12 12 12 8V6H16V8C16 13 13 16 8 16H0L4 12H7V4Q4 4 4 8V10Z"
+                  fill="url(#tp-blue)"
+                  stroke="#F3F7FF"
+                  stroke-width=".04"
+                />
+                <rect width="16" height="16" fill="url(#tp-ruled)" />
+              </svg>
+              <div
+                hidden
+                class="tp-grid"
+                role="grid"
+                aria-label="Tensor Studios monogram. Brightness from 0 to 9."
+                aria-describedby="tp-help"
+              ></div>
+            </div>
+            <div class="tp-tools" hidden>
+              <label
+                >Row<input
+                  type="number"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  step="1"
+                  min="1"
+                  max="16"
+                  aria-label="Row"
+              /></label>
+              <label
+                >Column<input
+                  type="number"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  step="1"
+                  min="1"
+                  max="16"
+                  aria-label="Column"
+              /></label>
+              <label
+                >Value<input
+                  type="number"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  step="1"
+                  min="0"
+                  max="9"
+                  aria-label="Value"
+              /></label>
+              <button type="button">Flip</button>
+              <button type="button">Reset</button>
+              <span role="status" class="tp-sr"></span>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
-    <footer class="wrap">
-      <a class="brand" href="#top"><canvas class="seal" aria-hidden="true"></canvas>Tensors</a
-      ><span>© 2026 Tensor Studios LLC</span>
-      <div class="links">
-        <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="#top">Back to top ↑</a>
-      </div>
-    </footer>
-    <button class="circle" id="remote" aria-label="Pause motion" hidden>Ⅱ</button>
+    <div class="ending">
+      <section class="contact" id="contact" aria-labelledby="invitation">
+        <div class="shell">
+          <p class="eyebrow"><span>03</span>Get in touch</p>
+          <svg
+            class="seal"
+            viewBox="-.1 -.1 20.2 20.2"
+            aria-hidden="true"
+            fill="var(--cobalt)"
+            stroke="currentColor"
+          >
+            <defs>
+              <path
+                id="stamp"
+                d="M0 10V8C0 3 3 0 8 0H16L12 4H9V12Q12 12 12 8V6H16V8C16 13 13 16 8 16H0L4 12H7V4Q4 4 4 8V10Z"
+              />
+            </defs>
+            <use href="#stamp" x="4.0000" y="0.0000" />
+            <use href="#stamp" x="3.8571" y="0.1429" />
+            <use href="#stamp" x="3.7143" y="0.2857" />
+            <use href="#stamp" x="3.5714" y="0.4286" />
+            <use href="#stamp" x="3.4286" y="0.5714" />
+            <use href="#stamp" x="3.2857" y="0.7143" />
+            <use href="#stamp" x="3.1429" y="0.8571" />
+            <use href="#stamp" x="3.0000" y="1.0000" />
+            <use href="#stamp" x="2.8571" y="1.1429" />
+            <use href="#stamp" x="2.7143" y="1.2857" />
+            <use href="#stamp" x="2.5714" y="1.4286" />
+            <use href="#stamp" x="2.4286" y="1.5714" />
+            <use href="#stamp" x="2.2857" y="1.7143" />
+            <use href="#stamp" x="2.1429" y="1.8571" />
+            <use href="#stamp" x="2.0000" y="2.0000" />
+            <use href="#stamp" x="1.8571" y="2.1429" />
+            <use href="#stamp" x="1.7143" y="2.2857" />
+            <use href="#stamp" x="1.5714" y="2.4286" />
+            <use href="#stamp" x="1.4286" y="2.5714" />
+            <use href="#stamp" x="1.2857" y="2.7143" />
+            <use href="#stamp" x="1.1429" y="2.8571" />
+            <use href="#stamp" x="1.0000" y="3.0000" />
+            <use href="#stamp" x="0.8571" y="3.1429" />
+            <use href="#stamp" x="0.7143" y="3.2857" />
+            <use href="#stamp" x="0.5714" y="3.4286" />
+            <use href="#stamp" x="0.4286" y="3.5714" />
+            <use href="#stamp" x="0.2857" y="3.7143" />
+            <use href="#stamp" x="0.1429" y="3.8571" />
+            <use href="#stamp" y="4" fill="currentColor" />
+          </svg>
+          <h2 id="invitation">What would you build?</h2>
+          <p class="invite">
+            We’re an independent software company. Send us a sketch of something you’d love to make, or a few
+            words about who it’s for.
+          </p>
+          <div class="reach">
+            <a href="mailto:luke@tensors.co">luke@tensors.co</a
+            ><button class="pill copy" hidden>Copy email</button>
+          </div>
+          <p class="result" role="status"></p>
+        </div>
+      </section>
+      <footer>
+        <div class="shell">
+          <a class="signature" href="#top" aria-label="Tensor Studios home"
+            ><svg aria-hidden="true" class="lockup" viewBox="0 0 905 112" fill="currentColor">
+              <path
+                transform="scale(7)"
+                d="M0 10V8C0 3 3 0 8 0H16L12 4H9V12Q12 12 12 8V6H16V8C16 13 13 16 8 16H0L4 12H7V4Q4 4 4 8V10Z"
+              />
+              <g transform="translate(146 16)">
+                <path transform="translate(0)" d="M0 15Q0 0 16 0H70L55 15H40V80H24V15Z" />
+                <path
+                  transform="translate(49)"
+                  d="M56 54H15Q16 69 30 69Q40 69 43 62H56Q52 81 29 81Q0 81 0 50Q0 19 29 19Q56 19 56 48ZM15 44H42Q41 31 29 31Q17 31 15 44Z"
+                />
+                <path
+                  transform="translate(113)"
+                  d="M0 80V20H14V28Q20 19 34 19Q55 19 55 44V80H40V46Q40 32 29 32Q15 32 15 50V80Z"
+                />
+                <path
+                  transform="translate(174)"
+                  d="M0 61H14Q15 69 27 69Q38 69 38 63C38 52 2 61 2 38Q2 19 26 19Q49 19 51 38H37Q36 31 26 31Q16 31 16 37C16 47 52 39 52 62Q52 81 27 81Q2 81 0 61Z"
+                />
+                <path
+                  transform="translate(232)"
+                  d="M0 50Q0 19 30 19Q60 19 60 50Q60 81 30 81Q0 81 0 50ZM15 50Q15 68 30 68Q45 68 45 50Q45 32 30 32Q15 32 15 50Z"
+                />
+                <path transform="translate(300)" d="M0 20H14V31Q20 19 34 19H39V34H34Q15 34 15 53V80H0Z" />
+                <g transform="translate(368 0)">
+                  <path
+                    transform="translate(0)"
+                    d="M0 55H16Q17 67 34 67Q49 67 49 57C49 41 3 54 3 23Q3 -1 33 -1Q62 -1 63 24H48Q47 13 32 13Q19 13 19 22C19 38 65 25 65 56Q65 81 33 81Q2 81 0 55Z"
+                  />
+                  <path
+                    transform="translate(69)"
+                    d="M0 20H10V6H25V20H41V33H25V58Q25 67 33 67H42V80H30Q10 80 10 59V33H0Z"
+                  />
+                  <path
+                    transform="translate(118)"
+                    d="M0 20H15V54Q15 68 26 68Q40 68 40 50V20H55V80H41V72Q35 81 21 81Q0 81 0 56Z"
+                  />
+                  <path
+                    transform="translate(181)"
+                    d="M44 0H59V80H45V72Q39 81 26 81Q0 81 0 50Q0 19 26 19Q38 19 44 27ZM15 50Q15 68 30 68Q45 68 45 50Q45 32 30 32Q15 32 15 50Z"
+                  />
+                  <path transform="translate(250)" d="M0 80V20H15V80ZM0 13V9Q0 -2 11 -2H15V2Q15 13 4 13Z" />
+                  <path
+                    transform="translate(273)"
+                    d="M0 50Q0 19 30 19Q60 19 60 50Q60 81 30 81Q0 81 0 50ZM15 50Q15 68 30 68Q45 68 45 50Q45 32 30 32Q15 32 15 50Z"
+                  />
+                  <path
+                    transform="translate(339)"
+                    d="M0 61H14Q15 69 27 69Q38 69 38 63C38 52 2 61 2 38Q2 19 26 19Q49 19 51 38H37Q36 31 26 31Q16 31 16 37C16 47 52 39 52 62Q52 81 27 81Q2 81 0 61Z"
+                  />
+                </g>
+              </g></svg></a
+          ><span>© 2026 Tensor Studios LLC</span>
+          <nav aria-label="Footer">
+            <a class="textlink" href="/privacy/">Privacy</a><a class="textlink" href="/terms/">Terms</a
+            ><a class="textlink" href="#top">Back to top</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
   </body>
 </html>

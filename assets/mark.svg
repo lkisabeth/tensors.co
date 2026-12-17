@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -10 56 56"><rect x="-6" y="-10" width="56" height="56" rx="11" fill="#101111"/><path fill="#ff9057" d="M0 1H44L38 9H0ZM5 14H34L28 22H5ZM10 27H24L18 35H10Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="#184BFF">
+<title>Tensor Studios — Shared Index</title>
+<style>@media(prefers-color-scheme:dark){path{fill:#80C6FF}}</style>
+<path d="M0 10V8C0 3 3 0 8 0H16L12 4H9V12Q12 12 12 8V6H16V8C16 13 13 16 8 16H0L4 12H7V4Q4 4 4 8V10Z"/>
+</svg>
