@@ -57,17 +57,22 @@
     phone = portrait.matches;
     canvas.width = w;
     canvas.height = h;
-    ctx.imageSmoothingQuality = "low";
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "medium";
     gates.length = 0;
     const scale = phone ? 2.16 : 1.1,
       offset = phone ? 0.66 : 0.5;
-    for (let i = 0; i < 46; i++) {
-      const sx = i / 46,
-        Q = (x) => Math.round((x - offset) * scale * w + w / 2),
-        left = Q(sx),
-        width = Q((i + 1) / 46) - left;
-      if (left + width > 0 && left < w)
-        gates.push({ left, width, u: (left + width * 0.5) / w, sx: sx * film.naturalWidth });
+    // One vertical flute per source cell. Snap shared X edges once, never
+    // the moving Y coordinate; adjacent draws must tile exactly.
+    const count = 46,
+      cell = film.naturalWidth / count,
+      position = (i) => (i / count - offset) * scale + 0.5,
+      edge = (i) => Math.round(position(i) * w);
+    for (let i = 0; i < count; i++) {
+      const left = edge(i),
+        right = edge(i + 1);
+      if (right <= 0 || left >= w || right === left) continue;
+      gates.push({ left, width: right - left, u: position(i + 0.5), sx: i * cell, cell });
     }
     if (loaded) paint();
   }
@@ -86,9 +91,9 @@
   }
   function refract() {
     if (!w || !h || !loaded) return;
-    const height = h * 1.44,
+    const height = film.naturalHeight / 1.44,
       top = phone ? -0.4 : -0.22;
-    for (const { u, left, width, sx } of gates) {
+    for (const { u, left, width, sx, cell } of gates) {
       const d = u - hand,
         near = Math.exp(-d * d * 18);
       const shimmer =
@@ -100,17 +105,10 @@
         (0.09 * (vy - 0.5) * 2 + 0.045 * Math.cos(13 * d)) * near * pressure +
         0.09 * Math.sin(d * 7 + travel * 3) * travel +
         0.035 * Math.sin(1.8 + 22 * d - pulse * 7) * pulse;
-      ctx.drawImage(
-        film,
-        sx,
-        0,
-        film.naturalWidth / 46,
-        film.naturalHeight,
-        left,
-        Math.min(0, Math.max(Math.floor(h - height), Math.round(h * (top + shift)))),
-        width,
-        Math.ceil(height),
-      );
+      // Pan a fractional source window. Matching the destination exactly
+      // to the canvas avoids antialiased bottom rows at the crop limit.
+      const sy = Math.min(film.naturalHeight - height, Math.max(0, -(top + shift) * height));
+      ctx.drawImage(film, sx, sy, cell, height, left, 0, width, h);
     }
     canvas.classList.add("lit");
   }
@@ -197,13 +195,7 @@
   }
 
   function apply() {
-    if (!playing) {
-      layers.forEach((a) => a.finish());
-      document
-        .querySelector(".tp-grid")
-        ?.getAnimations?.({ subtree: true })
-        .forEach((a) => a.cancel());
-    }
+    if (!playing) layers.forEach((a) => a.finish());
     document.body.classList.toggle("paused", !playing);
     control.setAttribute("aria-label", playing ? "Pause motion" : "Play motion");
     control.title = control.getAttribute("aria-label");

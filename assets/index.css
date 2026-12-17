@@ -402,6 +402,9 @@ h2 {
   font-weight: 540;
   text-wrap: balance;
 }
+#mission {
+  font-size: clamp(2rem, 9vw, 13rem);
+}
 .statement {
   font-size: clamp(1.6rem, 2.65vw, 3.45rem);
   line-height: 1.21;
@@ -700,6 +703,9 @@ footer .shell {
   h2 {
     font-size: clamp(2.5rem, 11.25vw, 6.6rem);
     letter-spacing: -0.06em;
+  }
+  #mission {
+    font-size: clamp(2.6rem, 12vw, 5.8rem);
   }
   .statement {
     font-size: clamp(1.35rem, 6vw, 2.1rem);

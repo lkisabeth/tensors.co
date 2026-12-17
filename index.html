@@ -12,7 +12,7 @@
     <title>Tensor Studios — Independent AI software company</title>
     <meta
       name="description"
-      content="Tensor Studios builds AI experiences, agents and the infrastructure behind them. Our aim is to put the ability to make software in more people’s hands."
+      content="Tensor Studios is an independent software company. We design AI apps, build agents that work across your tools and run the infrastructure behind them."
     />
     <link rel="canonical" href="https://www.tensors.co/" />
     <meta property="og:type" content="website" />
@@ -35,17 +35,17 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/mark.svg?v=aperture" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="/assets/index.css" />
-    <script defer src="/assets/index.js"></script>
-    <link rel="stylesheet" href="/assets/play.css" />
-    <link rel="stylesheet" href="/assets/print.css" media="print" />
-    <script defer src="/assets/play.js?v=2"></script>
+    <link rel="stylesheet" href="/assets/index.css?v=ripple1" />
+    <script defer src="/assets/index.js?v=ripple1"></script>
+    <link rel="stylesheet" href="/assets/play.css?v=ripple1" />
+    <link rel="stylesheet" href="/assets/print.css?v=ripple1" media="print" />
+    <script defer src="/assets/play.js?v=ripple1"></script>
   </head>
   <body id="top" class="studio">
     <a class="skip" href="#services">Skip to what we build</a>
     <div class="sky">
       <div class="aperture" aria-hidden="true">
-        <img src="/assets/aperture.webp" alt="" fetchpriority="high" /><canvas></canvas>
+        <img src="/assets/aperture.webp?v=ripple1" alt="" fetchpriority="high" /><canvas></canvas>
       </div>
       <header class="shell mast">
         <a class="monogram" href="#top" aria-label="Tensor Studios home"
@@ -131,11 +131,11 @@
     <main>
       <section class="why" id="services" aria-labelledby="mission">
         <div class="shell">
-          <p class="eyebrow"><span>01</span>What we build</p>
-          <h2 id="mission">Who gets to build?</h2>
+          <p class="eyebrow"><span>01</span>What we do</p>
+          <h2 id="mission">We build AI software.</h2>
           <p class="statement">
-            You can open a blank page and start writing a book. We want you to have that same freedom to make
-            your own software.
+            We design apps and build AI agents that work across the tools you use. Here’s how they’d answer a
+            question like “What did we promise the client?”
           </p>
           <div class="systems" id="examples">
             <div class="list" id="process">
@@ -201,10 +201,10 @@
                   </g>
                 </svg>
                 <div>
-                  <h3>Experiences</h3>
+                  <h3>Apps</h3>
                   <p>
-                    Sometimes the easiest way to explain a change is to make it once. We design interfaces
-                    that let you show AI what you mean.
+                    The app shows you a list of commitments and due dates. Tap a date to open the message
+                    where you agreed to it.
                   </p>
                 </div>
               </article>
@@ -284,10 +284,10 @@
                   </g>
                 </svg>
                 <div>
-                  <h3>Agents</h3>
+                  <h3>AI agents</h3>
                   <p>
-                    We asked agents to test this site at dozens of screen sizes. They showed us exactly where
-                    a headline got cut off and how to fix it.
+                    An agent compares emails with meeting notes and finds the message that moved the deadline
+                    from Friday to Monday.
                   </p>
                 </div>
               </article>
@@ -354,8 +354,8 @@
                 <div>
                   <h3>Infrastructure</h3>
                   <p>
-                    You should be able to see what an agent changed, keep the parts you like and undo the
-                    rest. That takes a reliable record of every edit.
+                    We run the servers and connect your tools. You decide which files, calendars and inboxes
+                    the agent can read.
                   </p>
                 </div>
               </article>
@@ -369,13 +369,23 @@
             <div class="eyebrow"><span>02</span>Why Tensor</div>
             <h2 id="ts-title">A tensor<br />you can <span>touch.</span></h2>
             <p id="faq">
-              AI systems use arrays of numbers called tensors to represent images and sound. Here, a 16 × 16
-              tensor draws our logo. Each number sets the brightness of one square.
+              AI uses arrays of numbers called tensors to represent things like images and sound. Here, each
+              number sets the brightness of a dot.
             </p>
-            <p hidden class="tp-help" id="tp-help">
-              <b>Tap a square</b><i>Click a square or drag across several</i> to flip the brightness. Or set a
-              value from 0 to 9 below. <span>Use arrow keys to move and Space to flip.</span>
-            </p>
+            <label for="make-wave" class="tp-help" hidden id="tp-help">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 32 32"
+                width="32"
+                height="32"
+                fill="none"
+                stroke="currentColor"
+              >
+                <circle cx="16" cy="16" r="14" opacity=".5" />
+                <circle cx="16" cy="16" r="9" />
+                <circle cx="16" cy="16" r="3.3" fill="currentColor" /></svg
+              ><span>Tap or drag to make waves.</span>
+            </label>
           </div>
           <div class="tp-work">
             <div class="tp-field">
@@ -383,7 +393,7 @@
                 viewBox="0 0 16 16"
                 class="tp-art"
                 role="img"
-                aria-label="The Tensor Studios monogram on a sixteen by sixteen grid"
+                aria-label="The Tensor Studios monogram made of dots"
               >
                 <defs>
                   <linearGradient id="tp-blue" x2=".65" y2="1">
@@ -392,60 +402,26 @@
                     <stop offset=".6" stop-color="#F3F7FF" />
                     <stop offset="1" stop-color="#184BFF" />
                   </linearGradient>
-                  <pattern id="tp-ruled" width="1" height="1" patternUnits="userSpaceOnUse">
-                    <rect width="1" height="1" fill="none" stroke="#050C26" stroke-width=".06" />
+                  <pattern id="tp-ruled" width=".4" height=".4" patternUnits="userSpaceOnUse">
+                    <circle cx=".2" cy=".2" r=".165" fill="white" />
                   </pattern>
+                  <mask id="tp-stencil"><rect width="16" height="16" fill="url(#tp-ruled)" /></mask>
                 </defs>
                 <path
                   d="M0 10V8C0 3 3 0 8 0H16L12 4H9V12Q12 12 12 8V6H16V8C16 13 13 16 8 16H0L4 12H7V4Q4 4 4 8V10Z"
                   fill="url(#tp-blue)"
-                  stroke="#F3F7FF"
-                  stroke-width=".04"
+                  mask="url(#tp-stencil)"
                 />
-                <rect width="16" height="16" fill="url(#tp-ruled)" />
               </svg>
-              <div
+              <button
+                type="button"
+                class="tp-water"
+                id="make-wave"
+                aria-label="Tap or drag to make waves in the Tensor Studios logo"
                 hidden
-                class="tp-grid"
-                role="grid"
-                aria-label="Tensor Studios monogram. Brightness from 0 to 9."
-                aria-describedby="tp-help"
-              ></div>
-            </div>
-            <div class="tp-tools" hidden>
-              <label
-                >Row<input
-                  type="number"
-                  inputmode="numeric"
-                  autocomplete="off"
-                  step="1"
-                  min="1"
-                  max="16"
-                  aria-label="Row"
-              /></label>
-              <label
-                >Column<input
-                  type="number"
-                  inputmode="numeric"
-                  autocomplete="off"
-                  step="1"
-                  min="1"
-                  max="16"
-                  aria-label="Column"
-              /></label>
-              <label
-                >Value<input
-                  type="number"
-                  inputmode="numeric"
-                  autocomplete="off"
-                  step="1"
-                  min="0"
-                  max="9"
-                  aria-label="Value"
-              /></label>
-              <button type="button">Flip</button>
-              <button type="button">Reset</button>
-              <span role="status" class="tp-sr"></span>
+              >
+                <canvas aria-hidden="true"></canvas>
+              </button>
             </div>
           </div>
         </div>

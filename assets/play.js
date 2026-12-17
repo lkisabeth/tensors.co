@@ -1,236 +1,199 @@
+// Ripple. The resting image is sampled from the actual TS outline. Each gesture
+// adds a traveling wave to the brightness tensor; no images or events leave the page.
 (() => {
-  const root = document.querySelector(".ts-play");
-  if (!root || !window.Path2D) return;
-  const get = (s) => root.querySelector(s);
-  const grid = get(".tp-grid"),
-    art = get(".tp-art");
-  const [row, col, value] = root.querySelectorAll(".tp-tools input");
-  const [flip, reset] = root.querySelectorAll(".tp-tools button");
-  const status = get("[role=status]");
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const ctx = document.createElement("canvas").getContext("2d");
-  if (!ctx) return;
-  // Four by four coverage samples per pixel of the original 16-unit vector.
-  const path = new Path2D(art.querySelector("path").getAttribute("d"));
-  const size = 16,
-    initial = 7 * size + 7;
-  const x = (i) => i % size,
-    y = (i) => Math.floor(i / size);
-  const original = Uint8Array.from({ length: size * size }, (_, i) => {
-    let coverage = 0;
-    for (let a = 0; a < 4; a++)
-      for (let b = 0; b < 4; b++) {
-        if (ctx.isPointInPath(path, x(i) + (a + 0.5) / 4, y(i) + (b + 0.5) / 4)) coverage++;
-      }
-    const t = (x(i) * 0.6 + y(i)) / 24;
-    const light = 4 + 5 * Math.sin(Math.PI * t) ** 4;
-    return Math.round((light * coverage) / 16);
-  });
-  const pixels = original.slice();
-  const cells = [];
-  function draw(i) {
-    cells[i].firstChild.textContent = cells[i].dataset.v = String(pixels[i]);
-  }
-  for (let r = 0; r < size; r++) {
-    const line = document.createElement("div");
-    line.setAttribute("role", "row");
-    grid.append(line);
-
-    for (let c = 0; c < size; c++) {
-      const tile = document.createElement("div");
-      tile.setAttribute("role", "gridcell");
-      tile.tabIndex = -1;
-      tile.append(document.createElement("span"));
-      line.append(tile);
-      cells.push(tile);
-      draw(cells.length - 1);
-    }
-  }
-  let current = initial;
-  function choose(i, focus = false) {
-    cells[current].tabIndex = -1;
-    current = i;
-    row.value = y(i) + 1;
-    col.value = x(i) + 1;
-    value.value = pixels[i];
-    cells[i].tabIndex = 0;
-    if (focus) cells[i].focus();
-  }
-  function report(prefix = "") {
-    status.textContent =
-      prefix + "Row " + (y(current) + 1) + ", column " + (x(current) + 1) + ", brightness " + pixels[current];
-  }
-  // Only the reflection animates. The underlying values are always legible and stable.
-  let shine;
-  function sweep() {
-    if (motion.matches || document.body.classList.contains("paused") || !grid.animate) return;
-    shine?.cancel();
-    shine = grid.animate([{ backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0" }], {
-      duration: 1750,
-      easing: "ease-in-out",
-    });
-  }
-  function invert(i, focus = false, v = 9 - pixels[i]) {
-    pixels[i] = v;
-    draw(i);
-    choose(i, focus);
-    if (!motion.matches && !document.body.classList.contains("paused") && cells[i].animate) {
-      cells[i].animate([{ transform: "scale(.8)" }, { transform: "scale(1)" }], {
-        duration: 230,
-        easing: "ease-out",
-      });
-    }
-  }
-  // One tab stop for the grid; the larger fields offer a precise alternative to tapping.
-  for (const input of [row, col, value]) {
-    // WebKit can collapse a focus selection when it finishes placing the caret.
-    // Restore it only on first entry; leave edits, spinners and later taps alone.
-    let entering = false;
-    function cancelSelection() {
-      entering = false;
-    }
-    input.addEventListener("pointerdown", (event) => {
-      entering = event.button === 0 && document.activeElement !== input;
-    });
-    input.addEventListener("pointercancel", cancelSelection);
-    input.addEventListener("focus", () => input.select());
-    input.addEventListener("click", () => {
-      if (!entering) return;
-      requestAnimationFrame(() => {
-        if (entering && document.activeElement === input) input.select();
-        cancelSelection();
-      });
-    });
-    input.addEventListener("input", () => {
-      cancelSelection();
-      const n = input.valueAsNumber;
-      if (!Number.isInteger(n) || !input.validity.valid) return;
-      if (input === value) invert(current, false, n);
-      else choose(input === row ? (n - 1) * size + x(current) : y(current) * size + n - 1);
-      report();
-    });
-    input.addEventListener("blur", () => {
-      cancelSelection();
-      choose(current);
-    });
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        choose(current);
-        input.select();
-      }
-    });
-  }
-  window.addEventListener("pageshow", () => choose(current));
-  flip.onclick = () => {
-    invert(current);
-    report();
-  };
-  reset.onclick = () => {
-    stroke = null;
-    pixels.set(original);
-    cells.forEach((_, i) => draw(i));
-    choose(initial);
-    report("Monogram restored. ");
-    sweep();
-  };
-  grid.onkeydown = (e) => {
-    if (stroke) return;
-    if (e.altKey || e.metaKey || e.ctrlKey) return;
-    const i = cells.indexOf(e.target);
-    const [r, c] = [y(i), x(i)];
-    const moves = {
-      ArrowLeft: c ? i - 1 : i,
-      ArrowRight: c < size - 1 ? i + 1 : i,
-      ArrowUp: r ? i - size : i,
-      ArrowDown: r < size - 1 ? i + size : i,
-      Home: i - c,
-      End: i - c + size - 1,
-    };
-    if (e.key === " " || e.key === "Enter") {
-      if (!e.repeat) {
-        invert(i, true);
-        report();
-      }
-    } else if (Object.hasOwn(moves, e.key)) choose(moves[e.key], true);
-    else return;
-    e.preventDefault();
-  };
-  // Native click for touch and assistive technology. No touch capture or scroll suppression.
-  let stroke = null;
-  grid.onpointerdown = (e) => {
-    if (e.pointerType !== "mouse" || e.button !== 0) return;
-    const i = cells.indexOf(e.target);
-    if (i < 0) return;
-    stroke = { id: e.pointerId, start: i, seen: new Set() };
-    grid.setPointerCapture(e.pointerId);
-  };
-  function touchCell(i) {
-    if (!stroke.seen.has(i)) {
-      invert(i);
-      stroke.seen.add(i);
-    } else choose(i);
-  }
-  function extend(e) {
-    if (stroke?.id !== e.pointerId) return;
-    const i = cells.indexOf(document.elementFromPoint(e.clientX, e.clientY));
-    const from = stroke.start;
-    if (i === from) return;
-    // Do not interpolate through the grid between disjoint strokes.
-    if (i < 0) {
-      if (from >= 0) stroke.breakAt = from;
-      stroke.start = -1;
-      return;
-    }
-    if (from < 0) {
-      if (!stroke.seen.size) touchCell(stroke.breakAt);
-      touchCell(i);
-    } else {
-      const steps = Math.max(Math.abs(x(i) - x(from)), Math.abs(y(i) - y(from)));
-      for (let k = 0; k <= steps; k++) {
-        const j =
-          Math.round(y(from) + ((y(i) - y(from)) * k) / steps) * size +
-          Math.round(x(from) + ((x(i) - x(from)) * k) / steps);
-        touchCell(j);
-      }
-    }
-    stroke.start = i;
-  }
-  grid.onpointermove = extend;
-  grid.onpointerup = (e) => {
-    if (stroke?.id !== e.pointerId) return;
-    extend(e);
-    if (!stroke.seen.size && stroke.start >= 0) touchCell(stroke.start);
-    stroke = null;
-    cells[current].focus({ preventScroll: true });
-    report();
-  };
-  grid.onlostpointercapture = grid.onpointercancel = () => {
-    stroke = null;
-  };
-  grid.onclick = (e) => {
-    const i = cells.indexOf(e.target);
-    if (i >= 0) {
-      invert(i);
-      report();
-    }
-  };
-  choose(initial);
-  art.setAttribute("aria-hidden", "true");
-  get(".tp-field").classList.add("tp-live");
-  get(".tp-tools").hidden = grid.hidden = get(".tp-help").hidden = false;
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          sweep();
-          observer.disconnect();
+  "use strict";
+  const surface = document.querySelector(".tp-water");
+  const canvas = surface.querySelector("canvas");
+  const ctx = canvas.getContext("2d");
+  if (!ctx || !window.Path2D || !window.ResizeObserver) return;
+  const hint = document.querySelector("#tp-help");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const still = () => reduce.matches || document.body.classList.contains("paused");
+  const outline = new Path2D(document.querySelector(".tp-art > path").getAttribute("d"));
+  const n = 54,
+    total = n * n;
+  const image = new Float32Array(total),
+    light = new Float32Array(total);
+  const dots = [];
+  // The logo occupies the inner 42 rows and columns. Integrate the edge of each dot.
+  for (let row = 0; row < n; row++)
+    for (let col = 0; col < n; col++) {
+      const x = col + 0.5,
+        y = row + 0.5,
+        k = row * n + col;
+      let coverage = 0;
+      for (const dx of [-0.33, 0, 0.33])
+        for (const dy of [-0.33, 0, 0.33]) {
+          if (ctx.isPointInPath(outline, ((x + dx - 6) * 16) / 42, ((y + dy - 6) * 16) / 42))
+            coverage += 1 / 9;
         }
-      },
-      { threshold: 0.35 },
-    );
-    observer.observe(grid);
-  }
-  motion.addEventListener?.("change", () => {
-    if (motion.matches) shine?.cancel();
+      const sheen = Math.exp(-Math.pow((x * 0.58 + y - 37) / 11, 2));
+      const edge = Math.min(1, x / 5, y / 5, (n - x) / 5, (n - y) / 5);
+      image[k] = (0.065 + 0.05 * sheen) * edge + coverage * (0.41 + 0.43 * sheen + (0.09 * x) / n);
+      dots.push({ x, y, k });
+    }
+  // A short palette keeps the draw calls independent of the number of points.
+  const stops = [
+    [26, 66, 155],
+    [34, 97, 250],
+    [47, 135, 255],
+    [121, 199, 255],
+    [235, 251, 255],
+    [255, 255, 255],
+  ];
+  const ramp = Array.from({ length: 48 }, (_, i) => {
+    const value = i / 47,
+      t = value * (stops.length - 1),
+      lo = Math.min(stops.length - 2, Math.floor(t));
+    const rgb = stops[lo].map((c, j) => Math.round(c + (stops[lo + 1][j] - c) * (t - lo)));
+    return {
+      color: `rgba(${rgb.join(",")},${Math.min(1, value * 4.6)})`,
+      radius: 0.088 + 0.365 * Math.sqrt(value),
+      points: [],
+    };
   });
+  let waves = [],
+    raf = 0,
+    unit = 1,
+    pointer = null,
+    last = null,
+    key = 0;
+  function draw(now) {
+    const stationary = still();
+    if (!stationary) waves = waves.filter((w) => now - w.start < 1650);
+    light.set(image);
+    for (const wave of waves) {
+      const age = stationary ? 0.24 : Math.max(0, (now - wave.start) / 1000);
+      const radius = 1.1 + age * 43,
+        decay = wave.strength * Math.pow(Math.max(0, 1 - age / 1.65), 1.6);
+      const low = Math.max(0, Math.floor(wave.y - radius - 8)),
+        high = Math.min(n, Math.ceil(wave.y + radius + 8));
+      for (let i = low * n; i < high * n; i++) {
+        const { x, y } = dots[i];
+        const dx = x - wave.x,
+          dy = y - wave.y,
+          d = Math.sqrt(dx * dx + dy * dy) - radius;
+        if (d > 8 || d < -23) continue;
+        const crest = Math.exp((-d * d) / 7),
+          trough = Math.exp(-((d + 4) ** 2) / 8),
+          echo = Math.exp(-((d + 8) ** 2) / 7);
+        light[i] += decay * (1.16 * crest - 0.68 * trough + 0.58 * echo);
+      }
+    }
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const dot of dots) {
+      const bin = Math.min(47, Math.round(light[dot.k] * 47));
+      if (bin > 0) ramp[bin].points.push(dot);
+    }
+    for (const layer of ramp) {
+      if (!layer.points.length) continue;
+      ctx.fillStyle = layer.color;
+      ctx.beginPath();
+      const r = layer.radius * unit;
+      for (const dot of layer.points) {
+        const x = dot.x * unit,
+          y = dot.y * unit;
+        ctx.moveTo(x + r, y);
+        ctx.arc(x, y, r, 0, 2 * Math.PI);
+      }
+      ctx.fill();
+      layer.points.length = 0;
+    }
+    if (!stationary && waves.length && !raf)
+      raf = requestAnimationFrame((t) => {
+        raf = 0;
+        draw(t);
+      });
+  }
+  function size() {
+    const side = Math.min(
+      1800,
+      Math.ceil(surface.parentElement.getBoundingClientRect().width * devicePixelRatio),
+    );
+    if (!side) return;
+    if (canvas.width !== side || canvas.height !== side) canvas.width = canvas.height = side;
+    unit = side / n;
+    draw(performance.now());
+  }
+  function settle() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    waves = [];
+    pointer = last = null;
+    draw(performance.now());
+  }
+  function drop(x, y, strength = 1) {
+    const start = performance.now();
+    if (still()) waves = [];
+    waves.push({ x, y, start, strength });
+    if (waves.length > 7) waves.shift();
+    if (!raf) draw(start);
+  }
+  function point(e, first) {
+    const box = surface.getBoundingClientRect();
+    const x = ((e.clientX - box.left) * n) / box.width,
+      y = ((e.clientY - box.top) * n) / box.height;
+    if (x < 0 || y < 0 || x > n || y > n) return;
+    if (!first && last && Math.hypot(x - last.x, y - last.y) < 3.2) return;
+    last = { x, y };
+    drop(x, y, first ? 1 : 0.72);
+  }
+  surface.addEventListener("pointerdown", (e) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    pointer = e.pointerId;
+    surface.setPointerCapture(pointer);
+    point(e, true);
+  });
+  surface.addEventListener("pointermove", (e) => {
+    if (e.pointerId === pointer) point(e, false);
+  });
+  for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
+    surface.addEventListener(type, (e) => {
+      if (e.pointerId === pointer) pointer = last = null;
+    });
+  // A single quiet demonstration when the field first enters view. Never loop,
+  // and never compete with someone's first gesture or their motion preference.
+  if (window.IntersectionObserver) {
+    const reveal = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.55) return;
+        reveal.disconnect();
+        if (!still() && !waves.length && !document.hidden) drop(18, 16, 0.78);
+      },
+      { threshold: 0.55 },
+    );
+    reveal.observe(surface.parentElement);
+  }
+  hint.addEventListener("click", (e) => {
+    e.preventDefault();
+    surface.click();
+  });
+  // Native button activation also handles keyboard and assistive technology.
+  surface.addEventListener("click", (e) => {
+    if (!e.detail || !window.PointerEvent) {
+      const locations = [
+        [27, 27],
+        [16, 12],
+        [38, 40],
+        [12, 28],
+        [42, 19],
+      ];
+      drop(...locations[key++ % locations.length]);
+    }
+  });
+  new ResizeObserver(size).observe(surface.parentElement);
+  new MutationObserver(settle).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  reduce.addEventListener?.("change", settle);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) settle();
+  });
+  canvas.addEventListener("contextlost", () => {
+    surface.hidden = hint.hidden = true;
+  });
+  canvas.addEventListener("contextrestored", () => {
+    size();
+    surface.hidden = hint.hidden = false;
+  });
+  size();
+  surface.hidden = hint.hidden = false;
 })();
